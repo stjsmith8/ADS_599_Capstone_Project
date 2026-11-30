@@ -150,5 +150,5 @@ R4 serves as an independent experimental reference for assessing morphological r
     if metrics.exists():
         st.subheader('Tuned XGBoost Model: Predictive Performance')
         model_metrics = pd.read_csv(metrics, index_col=0)
-        st.dataframe(model_metrics.loc[['Tuned XGBoost']].rename(index={'Tuned XGBoost':'Tune XGBoost'}).round(4))
+        st.dataframe(model_metrics.loc[['Tuned XGBoost']].rename(index={'Tuned XGBoost':'Tuned XGBoost'}).round(4))
     st.caption("The model's MAE (2.3386) indicates an average absolute prediction error of 2.34 units, while the RMSE (3.0536) reflects the greater impact of larger errors. The low R² (0.0218) indicates limited explanatory power, and the Spearman correlation (0.1509) suggests weak ranking ability. Given this limited predictive performance, ML-guided recommendations should be interpreted with caution and used alongside scientific judgment. The model's practical value is best assessed by comparing allocation outcomes against alternative strategies under the same experimental budget.")
