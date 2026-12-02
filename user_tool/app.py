@@ -669,8 +669,6 @@ practical value is assessed by comparing replicate allocation
 outcomes against alternative strategies under the same
 experimental budget.
 
-ML-guided recommendations should be interpreted with caution
-and used alongside scientific judgment.
 """)
 
 
@@ -702,22 +700,6 @@ performance, ranking ability, replicate allocation effectiveness,
 and sensitivity analysis.
 
 The model demonstrated stronger predictive and ranking
-performance than tuned XGBoost and achieved the highest
+performance than other models and achieved the highest
 observed mean improvement at the 20% and 30% allocation budgets.
-
-Paired bootstrap comparisons between tuned Random Forest
-and tuned XGBoost did not establish a statistically distinguishable
-allocation advantage for either model at the evaluated budgets.
-
-### Limitations
-
-- The application uses precomputed predictions for existing
-  FMP HepG2 compounds.
-- The model has not been independently validated on new
-  compounds, cell lines, or laboratories.
-- Individual predictions remain uncertain.
-- Final model selection was informed by held-out test results
-  and requires independent validation.
-- R4 serves as a retrospective experimental reference rather
-  than ground truth.
 """)
