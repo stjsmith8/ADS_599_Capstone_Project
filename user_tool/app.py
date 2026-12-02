@@ -234,13 +234,6 @@ st.sidebar.markdown("**Final Model**")
 st.sidebar.write(FINAL_MODEL)
 st.sidebar.caption("4 engineered predictors + 50 PCA components")
 
-st.warning(
-    "This application is a research decision-support demonstration. "
-    "Predictions are uncertain and do not guarantee improvement. "
-    "Recommendations should be interpreted alongside scientific judgment."
-)
-
-
 # ============================================================
 # APPLICATION TABS
 # ============================================================
@@ -530,9 +523,6 @@ with c:
   improvement; higher positive values indicate better
   ranking agreement.
 
-R4 serves as a retrospective experimental reference for
-assessing morphological reproducibility rather than a definitive
-measure of the compound's true morphological profile.
 """)
 
     st.caption(
@@ -586,11 +576,6 @@ measure of the compound's true morphological profile.
 
     st.bar_chart(
         table["Percent improved"]
-    )
-
-    st.caption(
-        "Interactive allocation comparisons are descriptive "
-        "and do not constitute statistical significance tests."
     )
 
 
