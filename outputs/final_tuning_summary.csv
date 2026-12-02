@@ -1,0 +1,3 @@
+Model,PCA_Components,Total_Predictors,Mean_Inner_CV_MAE
+Random Forest,50,54,2.23757102660394
+XGBoost,50,54,2.265341220267001

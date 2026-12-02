@@ -1,0 +1,9 @@
+Model,Feature_Group,Importance,Importance_Pct
+Baseline Random Forest,Original Predictors,0.1953645299890222,19.536452998902224
+Baseline Random Forest,PCA Components,0.8046354700109777,80.46354700109778
+Baseline XGBoost,Original Predictors,0.1816157503053546,18.161576823449828
+Baseline XGBoost,PCA Components,0.8183841509744525,81.83842317655017
+Tuned Random Forest,Original Predictors,0.17379656214468592,17.379656214468593
+Tuned Random Forest,PCA Components,0.826203437855314,82.6203437855314
+Tuned XGBoost,Original Predictors,0.17860239930450916,17.860239697579892
+Tuned XGBoost,PCA Components,0.8213976137340069,82.1397603024201
