@@ -1,0 +1,8 @@
+{
+    "preprocessor__morphology__pca__n_components": 50,
+    "model__n_estimators": 100,
+    "model__min_samples_split": 10,
+    "model__min_samples_leaf": 3,
+    "model__max_features": 1.0,
+    "model__max_depth": null
+}
