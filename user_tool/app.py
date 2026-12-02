@@ -470,13 +470,6 @@ tuned Random Forest, even when another ranking strategy is selected.
         use_container_width=True
     )
 
-    st.caption(
-        "The displayed measurements represent four of the "
-        "54 predictors used by the final model. These inputs "
-        "do not establish causal effects or individual "
-        "prediction confidence."
-    )
-
 
 # ============================================================
 # TAB 3: STRATEGY EVALUATION
