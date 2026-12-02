@@ -230,10 +230,6 @@ selected = r.head(n)
 
 st.sidebar.divider()
 
-st.sidebar.markdown("**Final Model**")
-st.sidebar.write(FINAL_MODEL)
-st.sidebar.caption("4 engineered predictors + 50 PCA components")
-
 # ============================================================
 # APPLICATION TABS
 # ============================================================
