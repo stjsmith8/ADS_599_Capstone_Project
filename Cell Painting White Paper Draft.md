@@ -52,6 +52,6 @@ The [Streamlit demo](https://ads599capstoneproject-vfdvdbwtsx3cufkwkp3bo7.stream
 
 The evaluation reflects an existing set of HepG2 measurements. Agreement with R4 can change because R4 itself is variable, and the results may differ at another site, in another cell line, or under different object-count criteria. Before adopting the ranking, predefine the repeat budget, eligibility criteria, and reference protocol. Then prospectively compare the model-guided shortlist with a simple benchmark on an independent screen. Report both the average improvement and the fraction of selected compounds that improved.
 
----
+## Drafting acknowledgment
 
-**Team review note:** These figures describe the tuned Random Forest in the app export reviewed for this draft. The earlier manuscript reports a different XGBoost run. Confirm which model and evaluation version the team will report before copying these numbers into final materials. For the notebook, place the methods and results sections next to the cells that produce the corresponding outputs. OpenAI ChatGPT assisted in revising and refining the formatting of this document.
+OpenAI ChatGPT assisted with drafting and revising this white paper from the team’s repository and evaluation results.
