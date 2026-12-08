@@ -120,8 +120,7 @@ python -m pip install -r other_materials/requirements.txt
 
 ### 3. Obtain the Source Data
 
-Refer to the [Data Availability](#data-availability) section
-and [Raw Data Documentation](data/raw/README.md).
+Refer to the [Raw Data Documentation](data/README.md).
 
 The research notebooks were developed using Google Colab and
 Google Drive for storage of the large input and intermediate
