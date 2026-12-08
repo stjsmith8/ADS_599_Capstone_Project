@@ -7,7 +7,42 @@ Aaron Gabriel, Luisa Gonzalez, and Stephanie Smith
 
 A screening team may have enough time to measure only a fraction of its compounds a third time. We evaluated whether the first two Cell Painting measurements could help the team decide which compounds to remeasure. On a holdout of 488 FMP HepG2 compounds, the tuned Random Forest produced higher mean improvement than all three non-model allocation rules at 10%, 20%, and 30% repeat budgets. A 10% budget meant selecting 49 of the 488 compounds for a third measurement. At that budget, the selected profiles moved 1.898 standardized Euclidean distance units closer to a separate fourth measurement on average, compared with 0.669 expected under uniform random selection. The comparison shows how a screening team could prioritize repeats within an existing budget.
 
-[Run the demo](#run-the-demo) · [Data and method](#data-and-method) · [Held-out results](#held-out-results) · [Repository guide](#repository-guide) · [Limitations](#limitations)
+[Repository Structure](#repository-structure) · [Run the demo](#run-the-demo) · [Data and method](#data-and-method) · [Held-out results](#held-out-results) · [Repository guide](#repository-guide) · [Limitations](#limitations)
+
+## Repository Structure
+
+```text
+ADS_599_Capstone_Project/
+│
+├── data/
+│   └── raw/
+│       └── README.md
+│
+├── code_library/
+│   ├── 01_eda.ipynb
+│   ├── 02_preprocessing_and_features.ipynb
+│   ├── 03_modeling.ipynb
+│   ├── 04_model_tuning.ipynb
+│   ├── 05_model_evaluation.ipynb
+│   └── 06_user_tool.ipynb
+│
+├── outputs/
+│   └── figures/
+│
+├── user_tool/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── app_data/
+│
+├── other_materials/
+│   └── requirements.txt
+│
+├── .gitignore
+└── README.md
+```
+
+The original dataset and large intermediate files are excluded
+from the repository.
 
 ## Run the demo
 
@@ -68,7 +103,38 @@ MAE and RMSE are in standardized distance units. These measures summarize the si
 | [outputs](outputs/) | Model evaluation exports and figures. |
 | [user_tool](user_tool/) | App source, dependencies, and bundled demo data. |
 
-To reproduce the research workflow, install the dependencies in `other_materials/requirements.txt` and obtain the team’s prepared `FMP.csv`. The [source archive](https://zenodo.org/records/13309566) contains the underlying profiles; obtain the prepared input separately. Set the configured Colab or Google Drive paths before running notebooks 01–06 in order. To regenerate only the app files from the committed evaluation exports, start with notebook 06 and point it to the repository’s `outputs/` directory.
+### To reproduce the analysis:
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/stjsmith8/ADS_599_Capstone_Project.git
+cd ADS_599_Capstone_Project
+```
+
+### 2. Install Research Dependencies
+
+```bash
+python -m pip install -r other_materials/requirements.txt
+```
+
+### 3. Obtain the Source Data
+
+Refer to the [Data Availability](#data-availability) section
+and [Raw Data Documentation](data/raw/README.md).
+
+The research notebooks were developed using Google Colab and
+Google Drive for storage of the large input and intermediate
+datasets.
+
+Configure the data paths in the notebooks to match your
+local environment or Google Drive directory.
+
+### 4. Execute the Research Notebooks
+
+The notebooks are numbered according to the research workflow
+and should be run sequentially from Notebook 01 through
+Notebook 06.
 
 ## Limitations
 
