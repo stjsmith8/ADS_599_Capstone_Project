@@ -5,7 +5,7 @@ Aaron Gabriel, Luisa Gonzalez, and Stephanie Smith
 
 ## Project overview
 
-We evaluated whether the first two Cell Painting measurements of a compound could identify cases in which a third measurement would improve agreement with a separate fourth measurement. In a holdout of 488 FMP HepG2 compounds, the tuned Random Forest used in the demonstration selected 49 compounds at a 10% repeat budget. The selected profiles improved by an average of 1.898 standardized Euclidean distance units, compared with 0.669 expected under uniform random allocation. At that budget, the model-guided shortlist also had a higher mean improvement than either the lowest-count or highest-disagreement shortlist.
+A screening team may have enough time to measure only a fraction of its compounds a third time. We evaluated whether the first two Cell Painting measurements could help the team decide which compounds to remeasure. On a holdout of 488 FMP HepG2 compounds, the tuned Random Forest produced higher mean improvement than all three non-model allocation rules at 10%, 20%, and 30% repeat budgets. A 10% budget meant selecting 49 of the 488 compounds for a third measurement. At that budget, the selected profiles moved 1.898 standardized Euclidean distance units closer to a separate fourth measurement on average, compared with 0.669 expected under uniform random selection. The comparison shows how a screening team could prioritize repeats within an existing budget.
 
 [Run the demo](#run-the-demo) · [Data and method](#data-and-method) · [Held-out results](#held-out-results) · [Repository guide](#repository-guide) · [Limitations](#limitations)
 
@@ -20,7 +20,7 @@ python -m streamlit run user_tool/app.py
 
 Open the local URL printed in the terminal. In **Budget planner**, select **ML-Guided Allocation** and set the budget to **10%**. The app displays the 49 selected compounds and exports the shortlist as `replicate_allocation.csv`. **Compound lookup** displays the recommendation for an individual compound. **Strategy evaluation** compares observed outcomes under alternative allocation rules.
 
-The demo reads precomputed scores and outcomes from the committed CSV files in `user_tool/app_data/`. These files supply the demo’s full set of eligible compounds and allow it to run without the source profiles or a model training run.
+The demo reads precomputed scores and outcomes from the committed CSV files in `user_tool/app_data/`. These files allow the demo to run without the source profiles or a model training run. The demo uses the compounds already evaluated by the team. Scoring a new screen would require a separate workflow.
 
 ## Data and method
 
@@ -32,18 +32,28 @@ We calculated the outcome by subtracting the distance between the three-replicat
 
 ## Held-out results
 
-The table reports the 10% budget comparison for the tuned Random Forest used by the app, as recorded in the [app evaluation export](user_tool/app_data/allocation_results.csv). The [full evaluation export](outputs/final_model_summary.csv) includes additional Random Forest and XGBoost comparisons.
+### Allocation performance
 
-| Allocation strategy | Mean observed improvement at 10% (standardized distance units) |
-| --- | ---: |
-| ML-guided (tuned Random Forest) | 1.898 |
-| Uniform random allocation (expected value) | 0.669 |
-| Lowest object count first | 0.239 |
-| Highest morphological disagreement first | 0.218 |
+The repeat budget is the share of eligible compounds selected for a third measurement. The [committed allocation export](user_tool/app_data/allocation_results.csv) reports mean observed improvement in standardized Euclidean distance units. Positive values mean that including the third measurement brought the compound profile closer to the fourth measurement (R4), which served as the reference.
 
-Of the 49 compounds selected by the tuned Random Forest, 33 moved closer to R4 after R3 was included. The random benchmark is the mean over all eligible held-out compounds, which equals the expected mean of a uniformly sampled shortlist of the same size. Because the shortlist size was fixed, the differences in mean improvement reflect which compounds each rule prioritized.
+| Allocation strategy | 10% (49 compounds) | 20% (98 compounds) | 30% (147 compounds) |
+| --- | ---: | ---: | ---: |
+| Tuned Random Forest | 1.898 | 1.950 | 1.843 |
+| Uniform random allocation (expected) | 0.669 | 0.669 | 0.669 |
+| Lowest object count first | 0.239 | 0.853 | 0.775 |
+| Highest morphological disagreement first | 0.218 | 0.254 | 0.164 |
 
-![Held-out allocation performance by strategy and budget](outputs/figures/03a_allocation_mean_improvement.png)
+At the 10% budget, 33 of the 49 compounds selected by the tuned Random Forest moved closer to R4. The random benchmark is the mean across all 488 eligible compounds, which equals the expected mean of a uniformly sampled shortlist of a given size. The tuned Random Forest had the highest mean improvement among the four allocation rules shown at each budget. These comparisons describe the held-out data.
+
+![Mean observed improvement by allocation strategy at the 10%, 20%, and 30% repeat budgets](outputs/figures/03a_allocation_mean_improvement.png)
+
+### Predictive performance
+
+| Model used in the app | MAE | RMSE | R² | Spearman ρ |
+| --- | ---: | ---: | ---: | ---: |
+| Tuned Random Forest | 2.182 | 2.859 | 0.143 | 0.316 |
+
+MAE and RMSE are in standardized distance units. These measures summarize the size of prediction errors, while Spearman correlation measures agreement between predicted and observed ranks. The ranking agreement was modest (ρ = 0.316), so a high rank should be treated as a reason to review a compound for remeasurement. The [held-out predictive metrics](outputs/final_test_metrics.csv) and [model comparison export](outputs/final_model_summary.csv) report the Random Forest and XGBoost comparisons.
 
 ## Repository guide
 
@@ -62,8 +72,8 @@ To reproduce the research workflow, install the dependencies in `other_materials
 
 ## Limitations
 
-The holdout came from a single imaging site and one cell line. R4 was acquired separately and is subject to measurement variability, so the outcome is defined relative to that replicate. Differences in imaging conditions or object-count eligibility could change both the pool of compounds available for selection and the gains observed at a fixed budget. A prospective evaluation should specify the shortlist rule, eligibility criteria, repeat budget, and reference protocol before comparing allocation strategies on an independently acquired screen.
+The retrospective holdout came from a single imaging site and one cell line (HepG2). R4 was acquired separately and is subject to measurement variability, so the outcome is defined relative to that replicate. Differences in imaging conditions or object-count eligibility could change both the pool of compounds available for selection and the gains observed at a fixed budget. A prospective evaluation should specify the shortlist rule, eligibility criteria, repeat budget, and reference protocol before comparing allocation strategies on an independently acquired screen.
 
 ## Drafting acknowledgment
 
-OpenAI ChatGPT assisted with revising the README from the team’s repository and evaluation exports. 
+OpenAI ChatGPT assisted with revising the README from the team’s repository and evaluation exports.
